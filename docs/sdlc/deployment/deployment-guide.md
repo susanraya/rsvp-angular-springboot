@@ -7,7 +7,12 @@ Pushes to `main` run `.github/workflows/deploy.yml`, which builds the API image 
 <!-- sdlc:auto:end how-it-deploys -->
 
 <!-- sdlc:auto:start environments -->
-_No environments recorded._
+| Name | Service | Runtime | Scaling | Environment |
+|---|---|---|---|---|
+| spa-hosting | S3 + CloudFront | Static Angular 22 build | CDN edge cache, serverless | dev |
+| api-service | AWS App Runner / ECS Fargate | Spring Boot 4.1 on JDK 21 | 1 small instance, low volume (NFR-010) | dev |
+| database | Amazon RDS for PostgreSQL | PostgreSQL 16 | Single small instance with automated backups and encryption at rest | dev |
+| email-provider | SendGrid | SaaS API | Managed by provider | dev |
 <!-- sdlc:auto:end environments -->
 
 <!-- sdlc:auto:start live -->
@@ -15,5 +20,14 @@ _Not deployed yet._
 <!-- sdlc:auto:end live -->
 
 <!-- sdlc:auto:start topology -->
-_No deployment topology recorded._
+```mermaid
+graph LR
+  n_spa_hosting["spa-hosting<br/>S3 + CloudFront"]
+  n_api_service["api-service<br/>AWS App Runner / ECS Fargate"]
+  n_database["database<br/>Amazon RDS for PostgreSQL"]
+  n_email_provider["email-provider<br/>SendGrid"]
+  n_spa_hosting -->|"HTTPS"| n_api_service
+  n_api_service -->|"TLS (PostgreSQL)"| n_database
+  n_api_service -->|"HTTPS"| n_email_provider
+```
 <!-- sdlc:auto:end topology -->
