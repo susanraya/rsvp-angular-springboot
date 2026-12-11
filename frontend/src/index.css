@@ -1,19 +1,19 @@
 @import "tailwindcss";
 
 :root {
-  --brand-primary: #2563eb;
-  --brand-accent: #7c3aed;
-  --brand-neutral: #64748b;
+  --brand-primary: #331917;
+  --brand-accent: #a0146c;
+  --brand-neutral: #737373;
   --brand-radius: 0.5rem;
-  --brand-font-heading: system-ui, sans-serif;
-  --brand-font-body: system-ui, sans-serif;
+  --brand-font-heading: "Brygada 1918", "Brygada 1918 Fallback", Georgia, serif;
+  --brand-font-body: "TikTok Sans", "TikTok Sans Fallback", Arial, sans-serif;
   --brand-surface: #ffffff;
   --brand-border: #e2e8f0;
   --brand-fg: #0f172a;
   --brand-fg-muted: #64748b;
   --brand-hover: #f1f5f9;
-  --brand-background: #ffffff;
-  --brand-bg: #ffffff;
+  --brand-background: #eecbc0;
+  --brand-bg: #eecbc0;
 }
 
 body {
