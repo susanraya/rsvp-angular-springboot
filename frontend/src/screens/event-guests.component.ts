@@ -1,5 +1,5 @@
 // @ts-nocheck -- generated from the approved design under its plain-JavaScript contract; not hand-written TypeScript.
-/* eslint-disable @typescript-eslint/no-unused-vars */
+
 import { Component, signal, computed } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 
@@ -228,45 +228,87 @@ export default class Screen extends ScreenBase {
   skeletons = [1, 2, 3, 4, 5];
 
   previews = [
-    { key: 'ready', label: 'Guest list' },
-    { key: 'empty', label: 'No RSVPs yet' },
-    { key: 'loading', label: 'Loading' },
-    { key: 'error', label: 'Load failed' },
-    { key: 'denied', label: 'Not your event' }
+    { key: "ready", label: "Guest list" },
+    { key: "empty", label: "No RSVPs yet" },
+    { key: "loading", label: "Loading" },
+    { key: "error", label: "Load failed" },
+    { key: "denied", label: "Not your event" },
   ];
 
   seed = [
-    { id: 'r-1181', guest_name: 'Marieke Vandenberghe', guest_email: 'marieke.vandenberghe@telenet.be', rsvped: '8 Dec, 09:14' },
-    { id: 'r-1179', guest_name: 'Tomas Ferreira', guest_email: 't.ferreira@outlook.pt', rsvped: '8 Dec, 08:02' },
-    { id: 'r-1174', guest_name: 'Noor el Amrani', guest_email: 'noor.elamrani@gmail.com', rsvped: '7 Dec, 21:40' },
-    { id: 'r-1170', guest_name: 'Jonas Peeters', guest_email: 'jonas.peeters@kuleuven.be', rsvped: '7 Dec, 17:25' },
-    { id: 'r-1166', guest_name: 'Saoirse Byrne', guest_email: 'saoirse.byrne@eircom.net', rsvped: '6 Dec, 12:58' },
-    { id: 'r-1161', guest_name: 'Lukas Brandt', guest_email: 'lukas.brandt@posteo.de', rsvped: '5 Dec, 19:11' },
-    { id: 'r-1155', guest_name: 'Amandine Clerc', guest_email: 'amandine.clerc@laposte.net', rsvped: '4 Dec, 10:33' },
-    { id: 'r-1148', guest_name: 'Ravi Chandrasekar', guest_email: 'ravi.chandrasekar@protonmail.com', rsvped: '3 Dec, 15:47' }
+    {
+      id: "r-1181",
+      guest_name: "Marieke Vandenberghe",
+      guest_email: "marieke.vandenberghe@telenet.be",
+      rsvped: "8 Dec, 09:14",
+    },
+    {
+      id: "r-1179",
+      guest_name: "Tomas Ferreira",
+      guest_email: "t.ferreira@outlook.pt",
+      rsvped: "8 Dec, 08:02",
+    },
+    {
+      id: "r-1174",
+      guest_name: "Noor el Amrani",
+      guest_email: "noor.elamrani@gmail.com",
+      rsvped: "7 Dec, 21:40",
+    },
+    {
+      id: "r-1170",
+      guest_name: "Jonas Peeters",
+      guest_email: "jonas.peeters@kuleuven.be",
+      rsvped: "7 Dec, 17:25",
+    },
+    {
+      id: "r-1166",
+      guest_name: "Saoirse Byrne",
+      guest_email: "saoirse.byrne@eircom.net",
+      rsvped: "6 Dec, 12:58",
+    },
+    {
+      id: "r-1161",
+      guest_name: "Lukas Brandt",
+      guest_email: "lukas.brandt@posteo.de",
+      rsvped: "5 Dec, 19:11",
+    },
+    {
+      id: "r-1155",
+      guest_name: "Amandine Clerc",
+      guest_email: "amandine.clerc@laposte.net",
+      rsvped: "4 Dec, 10:33",
+    },
+    {
+      id: "r-1148",
+      guest_name: "Ravi Chandrasekar",
+      guest_email: "ravi.chandrasekar@protonmail.com",
+      rsvped: "3 Dec, 15:47",
+    },
   ];
 
   guests = signal(this.seed);
-  view = signal('ready');
-  query = signal('');
+  view = signal("ready");
+  query = signal("");
   confirmId = signal(null);
   flash = signal(null);
-  checkedAt = signal('14:32');
+  checkedAt = signal("14:32");
 
   filtered = computed(() => {
     const q = this.query().trim().toLowerCase();
     const list = this.guests();
     if (!q) return list;
-    return list.filter((g) => g.guest_name.toLowerCase().includes(q) || g.guest_email.toLowerCase().includes(q));
+    return list.filter(
+      (g) => g.guest_name.toLowerCase().includes(q) || g.guest_email.toLowerCase().includes(q),
+    );
   });
 
   spotsLeft = computed(() => Math.max(0, this.maxGuests - this.guests().length));
-  countLabel = computed(() => this.guests().length + ' of ' + this.maxGuests);
+  countLabel = computed(() => this.guests().length + " of " + this.maxGuests);
   spotsLabel = computed(() => {
     const left = this.spotsLeft();
-    if (left === 0) return 'Full, no further RSVPs accepted';
-    if (left === 1) return '1 spot left';
-    return left + ' spots left';
+    if (left === 0) return "Full, no further RSVPs accepted";
+    if (left === 1) return "1 spot left";
+    return left + " spots left";
   });
 
   seats = computed(() => {
@@ -277,34 +319,34 @@ export default class Screen extends ScreenBase {
   });
 
   get surface() {
-    return 'color-mix(in srgb, white 62%, ' + this.brand.backgroundColor + ')';
+    return "color-mix(in srgb, white 62%, " + this.brand.backgroundColor + ")";
   }
   get line() {
-    return 'color-mix(in srgb, ' + this.brand.primaryColor + ' 20%, transparent)';
+    return "color-mix(in srgb, " + this.brand.primaryColor + " 20%, transparent)";
   }
   get muted() {
-    return 'color-mix(in srgb, ' + this.brand.primaryColor + ' 80%, transparent)';
+    return "color-mix(in srgb, " + this.brand.primaryColor + " 80%, transparent)";
   }
   get softAccent() {
-    return 'color-mix(in srgb, ' + this.brand.accentColor + ' 10%, transparent)';
+    return "color-mix(in srgb, " + this.brand.accentColor + " 10%, transparent)";
   }
 
   isPreview(key) {
-    if (key === 'empty') return this.view() === 'ready' && this.guests().length === 0;
-    if (key === 'ready') return this.view() === 'ready' && this.guests().length > 0;
+    if (key === "empty") return this.view() === "ready" && this.guests().length === 0;
+    if (key === "ready") return this.view() === "ready" && this.guests().length > 0;
     return this.view() === key;
   }
 
   preview(key) {
     this.confirmId.set(null);
     this.flash.set(null);
-    this.query.set('');
-    if (key === 'empty') {
+    this.query.set("");
+    if (key === "empty") {
       this.guests.set([]);
-      this.view.set('ready');
+      this.view.set("ready");
       return;
     }
-    if (key === 'ready') this.guests.set(this.seed);
+    if (key === "ready") this.guests.set(this.seed);
     this.view.set(key);
   }
 
@@ -313,27 +355,42 @@ export default class Screen extends ScreenBase {
     this.guests.set(this.guests().filter((g) => g.id !== id));
     this.confirmId.set(null);
     if (guest) {
-      this.flash.set(guest.guest_name + ' was removed. Their name and email are deleted from this list, and the spot is open again first come.');
+      this.flash.set(
+        guest.guest_name +
+          " was removed. Their name and email are deleted from this list, and the spot is open again first come.",
+      );
     }
   }
 
   exportCsv() {
     const rows = this.guests().length;
     if (rows === 0) {
-      this.flash.set('guests-winter-supper-club.csv downloaded with the header row only. No guest has RSVP’d yet.');
+      this.flash.set(
+        "guests-winter-supper-club.csv downloaded with the header row only. No guest has RSVP’d yet.",
+      );
       return;
     }
-    this.flash.set('guests-winter-supper-club.csv downloaded with ' + rows + ' guests: name and email, one row each.');
+    this.flash.set(
+      "guests-winter-supper-club.csv downloaded with " +
+        rows +
+        " guests: name and email, one row each.",
+    );
   }
 
   refreshCounts() {
-    this.checkedAt.set('15:07');
-    this.flash.set('Counts refreshed. ' + this.guests().length + ' of ' + this.maxGuests + ' spots confirmed for Winter supper club.');
+    this.checkedAt.set("15:07");
+    this.flash.set(
+      "Counts refreshed. " +
+        this.guests().length +
+        " of " +
+        this.maxGuests +
+        " spots confirmed for Winter supper club.",
+    );
   }
 
   retry() {
-    this.view.set('ready');
+    this.view.set("ready");
     this.guests.set(this.seed);
-    this.flash.set('Guest list loaded. ' + this.seed.length + ' confirmed guests.');
+    this.flash.set("Guest list loaded. " + this.seed.length + " confirmed guests.");
   }
 }

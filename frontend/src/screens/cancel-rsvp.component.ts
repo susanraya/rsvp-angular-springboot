@@ -1,5 +1,5 @@
 // @ts-nocheck -- generated from the approved design under its plain-JavaScript contract; not hand-written TypeScript.
-/* eslint-disable @typescript-eslint/no-unused-vars */
+
 import { Component, signal, computed } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 
@@ -232,38 +232,40 @@ const template = `
 })
 export default class Screen extends ScreenBase {
   rsvp = {
-    event: 'Winter wreath workshop',
-    date: 'Saturday 20 December 2026',
-    place: 'De Bloemenwerf, Prinsengracht 412, Amsterdam',
-    guest: 'Marieke de Vries',
-    email: 'marieke.devries@kpnmail.nl',
+    event: "Winter wreath workshop",
+    date: "Saturday 20 December 2026",
+    place: "De Bloemenwerf, Prinsengracht 412, Amsterdam",
+    guest: "Marieke de Vries",
+    email: "marieke.devries@kpnmail.nl",
     max: 20,
-    confirmed: 18
+    confirmed: 18,
   };
 
   details = [
-    { label: 'Date', value: 'Saturday 20 December 2026' },
-    { label: 'Place', value: 'De Bloemenwerf, Prinsengracht 412, Amsterdam' },
-    { label: 'Guest', value: 'Marieke de Vries' },
-    { label: 'Email', value: 'marieke.devries@kpnmail.nl' },
-    { label: 'RSVP received', value: '2 December 2026' }
+    { label: "Date", value: "Saturday 20 December 2026" },
+    { label: "Place", value: "De Bloemenwerf, Prinsengracht 412, Amsterdam" },
+    { label: "Guest", value: "Marieke de Vries" },
+    { label: "Email", value: "marieke.devries@kpnmail.nl" },
+    { label: "RSVP received", value: "2 December 2026" },
   ];
 
   states = [
-    { key: 'confirm', label: 'Link works' },
-    { key: 'loading', label: 'Checking link' },
-    { key: 'cancelled', label: 'Cancelled' },
-    { key: 'already', label: 'Already cancelled' },
-    { key: 'invalid', label: 'Link not valid' },
-    { key: 'error', label: 'Server unreachable' }
+    { key: "confirm", label: "Link works" },
+    { key: "loading", label: "Checking link" },
+    { key: "cancelled", label: "Cancelled" },
+    { key: "already", label: "Already cancelled" },
+    { key: "invalid", label: "Link not valid" },
+    { key: "error", label: "Server unreachable" },
   ];
 
-  view = signal('confirm');
+  view = signal("confirm");
   asking = signal(false);
   busy = signal(false);
   pending = null;
 
-  spotsFilled = computed(() => this.view() === 'cancelled' ? this.rsvp.confirmed - 1 : this.rsvp.confirmed);
+  spotsFilled = computed(() =>
+    this.view() === "cancelled" ? this.rsvp.confirmed - 1 : this.rsvp.confirmed,
+  );
 
   seats = computed(() => {
     const taken = this.spotsFilled();
@@ -273,22 +275,24 @@ export default class Screen extends ScreenBase {
   });
 
   get hairline() {
-    return 'color-mix(in srgb, ' + this.brand.primaryColor + ' 15%, transparent)';
+    return "color-mix(in srgb, " + this.brand.primaryColor + " 15%, transparent)";
   }
   get hairlineFirm() {
-    return 'color-mix(in srgb, ' + this.brand.primaryColor + ' 35%, transparent)';
+    return "color-mix(in srgb, " + this.brand.primaryColor + " 35%, transparent)";
   }
   get muted() {
-    return 'color-mix(in srgb, ' + this.brand.primaryColor + ' 70%, ' + this.brand.backgroundColor + ')';
+    return (
+      "color-mix(in srgb, " + this.brand.primaryColor + " 70%, " + this.brand.backgroundColor + ")"
+    );
   }
   get surface() {
-    return 'color-mix(in srgb, white 58%, ' + this.brand.backgroundColor + ')';
+    return "color-mix(in srgb, white 58%, " + this.brand.backgroundColor + ")";
   }
   get tint() {
-    return 'color-mix(in srgb, white 32%, ' + this.brand.backgroundColor + ')';
+    return "color-mix(in srgb, white 32%, " + this.brand.backgroundColor + ")";
   }
   get wash() {
-    return 'color-mix(in srgb, ' + this.brand.primaryColor + ' 12%, transparent)';
+    return "color-mix(in srgb, " + this.brand.primaryColor + " 12%, transparent)";
   }
 
   ask() {
@@ -306,7 +310,7 @@ export default class Screen extends ScreenBase {
     this.pending = setTimeout(() => {
       this.busy.set(false);
       this.asking.set(false);
-      this.view.set('cancelled');
+      this.view.set("cancelled");
       this.pending = null;
     }, 600);
   }

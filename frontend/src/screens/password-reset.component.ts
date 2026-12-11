@@ -1,5 +1,5 @@
 // @ts-nocheck -- generated from the approved design under its plain-JavaScript contract; not hand-written TypeScript.
-/* eslint-disable @typescript-eslint/no-unused-vars */
+
 import { Component, signal, computed, effect } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 
@@ -275,92 +275,109 @@ const template = `
 })
 export default class Screen extends ScreenBase {
   tabs = [
-    { value: 'request', label: 'Email me a link' },
-    { value: 'reset', label: 'Set a new password' }
+    { value: "request", label: "Email me a link" },
+    { value: "reset", label: "Set a new password" },
   ];
-  tab = signal('request');
+  tab = signal("request");
 
-  email = signal('lucia.ferraro@casacamelia.example');
-  emailError = signal('');
-  reqState = signal('idle');
-  expiresAt = signal('');
-  resendError = signal('');
+  email = signal("lucia.ferraro@casacamelia.example");
+  emailError = signal("");
+  reqState = signal("idle");
+  expiresAt = signal("");
+  resendError = signal("");
 
-  linkAccount = 'lucia.ferraro@casacamelia.example';
-  linkExpiry = '16:42 today';
-  linkState = signal('checking');
+  linkAccount = "lucia.ferraro@casacamelia.example";
+  linkExpiry = "16:42 today";
+  linkState = signal("checking");
 
-  pw = signal('');
-  pw2 = signal('');
-  pwError = signal('');
-  pw2Error = signal('');
+  pw = signal("");
+  pw2 = signal("");
+  pwError = signal("");
+  pw2Error = signal("");
   saving = signal(false);
 
   rules = computed(() => ({
     len: this.pw().length >= 10,
-    num: /[0-9]/.test(this.pw())
+    num: /[0-9]/.test(this.pw()),
   }));
 
   notes = [
-    { title: 'One link, 60 minutes', body: 'Opening the newest link invalidates the one before it, so only the latest email counts.' },
-    { title: 'Other devices sign out', body: 'Saving a new password ends every other organiser session, including any left open at a venue.' },
-    { title: 'Guests are untouched', body: 'Guests RSVP without an account, so a reset never affects a guest list or an existing RSVP.' }
+    {
+      title: "One link, 60 minutes",
+      body: "Opening the newest link invalidates the one before it, so only the latest email counts.",
+    },
+    {
+      title: "Other devices sign out",
+      body: "Saving a new password ends every other organiser session, including any left open at a venue.",
+    },
+    {
+      title: "Guests are untouched",
+      body: "Guests RSVP without an account, so a reset never affects a guest list or an existing RSVP.",
+    },
   ];
 
   linkCheck = effect(() => {
-    if (this.tab() === 'reset' && this.linkState() === 'checking') {
-      setTimeout(() => this.linkState.set('valid'), 800);
+    if (this.tab() === "reset" && this.linkState() === "checking") {
+      setTimeout(() => this.linkState.set("valid"), 800);
     }
   });
 
   get muted() {
-    return 'color-mix(in srgb, ' + this.brand.primaryColor + ' 72%, ' + this.brand.backgroundColor + ')';
+    return (
+      "color-mix(in srgb, " + this.brand.primaryColor + " 72%, " + this.brand.backgroundColor + ")"
+    );
   }
   get hairline() {
-    return 'color-mix(in srgb, ' + this.brand.primaryColor + ' 20%, ' + this.brand.backgroundColor + ')';
+    return (
+      "color-mix(in srgb, " + this.brand.primaryColor + " 20%, " + this.brand.backgroundColor + ")"
+    );
   }
   get surface() {
-    return 'color-mix(in srgb, ' + this.brand.backgroundColor + ' 58%, white)';
+    return "color-mix(in srgb, " + this.brand.backgroundColor + " 58%, white)";
   }
   get inputBg() {
-    return 'color-mix(in srgb, ' + this.brand.backgroundColor + ' 22%, white)';
+    return "color-mix(in srgb, " + this.brand.backgroundColor + " 22%, white)";
   }
   get onAccent() {
-    return 'color-mix(in srgb, ' + this.brand.backgroundColor + ' 16%, white)';
+    return "color-mix(in srgb, " + this.brand.backgroundColor + " 16%, white)";
   }
 
   clock(mins) {
     const d = new Date(Date.now() + mins * 60000);
-    const pad = (n) => (n < 10 ? '0' + n : '' + n);
-    return pad(d.getHours()) + ':' + pad(d.getMinutes());
+    const pad = (n) => (n < 10 ? "0" + n : "" + n);
+    return pad(d.getHours()) + ":" + pad(d.getMinutes());
   }
 
   sendLink() {
     const value = this.email().trim();
     if (!value) {
-      this.emailError.set('Enter the email you signed up with.');
+      this.emailError.set("Enter the email you signed up with.");
       return;
     }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
-      this.emailError.set('That is not a full email address. Check for a missing @ or domain.');
+      this.emailError.set("That is not a full email address. Check for a missing @ or domain.");
       return;
     }
-    this.emailError.set('');
-    this.resendError.set('');
-    this.reqState.set('sending');
+    this.emailError.set("");
+    this.resendError.set("");
+    this.reqState.set("sending");
     setTimeout(() => {
       this.expiresAt.set(this.clock(60));
-      this.reqState.set('sent');
+      this.reqState.set("sent");
     }, 700);
   }
 
   resend() {
-    this.resendError.set('A link went to this address 2 minutes ago. We allow one every 5 minutes, so the next can go out at ' + this.clock(3) + '.');
+    this.resendError.set(
+      "A link went to this address 2 minutes ago. We allow one every 5 minutes, so the next can go out at " +
+        this.clock(3) +
+        ".",
+    );
   }
 
   editEmail() {
-    this.reqState.set('idle');
-    this.resendError.set('');
+    this.reqState.set("idle");
+    this.resendError.set("");
   }
 
   savePassword() {
@@ -369,23 +386,23 @@ export default class Screen extends ScreenBase {
     let ok = true;
 
     if (!p) {
-      this.pwError.set('Enter a new password.');
+      this.pwError.set("Enter a new password.");
       ok = false;
     } else if (p.length < 10 || !/[0-9]/.test(p)) {
-      this.pwError.set('Use at least 10 characters and include a number.');
+      this.pwError.set("Use at least 10 characters and include a number.");
       ok = false;
     } else {
-      this.pwError.set('');
+      this.pwError.set("");
     }
 
     if (!c) {
-      this.pw2Error.set('Type the new password a second time.');
+      this.pw2Error.set("Type the new password a second time.");
       ok = false;
     } else if (c !== p) {
-      this.pw2Error.set('The two passwords do not match.');
+      this.pw2Error.set("The two passwords do not match.");
       ok = false;
     } else {
-      this.pw2Error.set('');
+      this.pw2Error.set("");
     }
 
     if (!ok) return;
@@ -393,16 +410,16 @@ export default class Screen extends ScreenBase {
     this.saving.set(true);
     setTimeout(() => {
       this.saving.set(false);
-      this.pw.set('');
-      this.pw2.set('');
-      this.linkState.set('done');
+      this.pw.set("");
+      this.pw2.set("");
+      this.linkState.set("done");
     }, 800);
   }
 
   requestNew() {
-    this.tab.set('request');
-    this.reqState.set('idle');
-    this.resendError.set('');
-    this.linkState.set('valid');
+    this.tab.set("request");
+    this.reqState.set("idle");
+    this.resendError.set("");
+    this.linkState.set("valid");
   }
 }

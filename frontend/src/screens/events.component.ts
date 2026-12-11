@@ -272,80 +272,251 @@ const template = `
   template,
 })
 export default class Screen extends ScreenBase {
-  today = '2026-12-11';
-  months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  today = "2026-12-11";
+  months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
   events = signal([
-    { id: 'ev-4412', name: 'Winter Supper Club', event_date: '2026-12-18', place: 'The Clove Rooms, Leeds', max_guests: 40, confirmed: 38, public_token: 'wsc-18dec' },
-    { id: 'ev-4388', name: 'Wreath Making, Saturday Morning', event_date: '2026-12-20', place: 'Rosewood Studio, Harrogate', max_guests: 12, confirmed: 12, public_token: 'wreath-20dec' },
-    { id: 'ev-4357', name: 'Carols and Mulled Wine', event_date: '2026-12-23', place: "St Anne's Hall, Otley", max_guests: 80, confirmed: 51, public_token: 'carols-23dec' },
-    { id: 'ev-4301', name: 'New Year Table Styling', event_date: '2027-01-09', place: 'Granary Wharf Studio, Leeds', max_guests: 24, confirmed: 7, public_token: 'table-09jan' },
-    { id: 'ev-4290', name: 'Supplier Tasting Morning', event_date: '2027-01-22', place: 'Kirkgate Market Hall, Leeds', max_guests: 30, confirmed: 0, public_token: 'tasting-22jan' },
-    { id: 'ev-4155', name: 'Autumn Dahlia Walk', event_date: '2026-11-08', place: 'Temple Newsam Gardens, Leeds', max_guests: 25, confirmed: 25, public_token: 'dahlia-08nov' },
-    { id: 'ev-4098', name: 'Open Evening at Beck House', event_date: '2026-10-30', place: 'Beck House, Ilkley', max_guests: 60, confirmed: 44, public_token: 'beck-30oct' }
+    {
+      id: "ev-4412",
+      name: "Winter Supper Club",
+      event_date: "2026-12-18",
+      place: "The Clove Rooms, Leeds",
+      max_guests: 40,
+      confirmed: 38,
+      public_token: "wsc-18dec",
+    },
+    {
+      id: "ev-4388",
+      name: "Wreath Making, Saturday Morning",
+      event_date: "2026-12-20",
+      place: "Rosewood Studio, Harrogate",
+      max_guests: 12,
+      confirmed: 12,
+      public_token: "wreath-20dec",
+    },
+    {
+      id: "ev-4357",
+      name: "Carols and Mulled Wine",
+      event_date: "2026-12-23",
+      place: "St Anne's Hall, Otley",
+      max_guests: 80,
+      confirmed: 51,
+      public_token: "carols-23dec",
+    },
+    {
+      id: "ev-4301",
+      name: "New Year Table Styling",
+      event_date: "2027-01-09",
+      place: "Granary Wharf Studio, Leeds",
+      max_guests: 24,
+      confirmed: 7,
+      public_token: "table-09jan",
+    },
+    {
+      id: "ev-4290",
+      name: "Supplier Tasting Morning",
+      event_date: "2027-01-22",
+      place: "Kirkgate Market Hall, Leeds",
+      max_guests: 30,
+      confirmed: 0,
+      public_token: "tasting-22jan",
+    },
+    {
+      id: "ev-4155",
+      name: "Autumn Dahlia Walk",
+      event_date: "2026-11-08",
+      place: "Temple Newsam Gardens, Leeds",
+      max_guests: 25,
+      confirmed: 25,
+      public_token: "dahlia-08nov",
+    },
+    {
+      id: "ev-4098",
+      name: "Open Evening at Beck House",
+      event_date: "2026-10-30",
+      place: "Beck House, Ilkley",
+      max_guests: 60,
+      confirmed: 44,
+      public_token: "beck-30oct",
+    },
   ]);
 
-  query = signal('');
-  tab = signal('all');
+  query = signal("");
+  tab = signal("all");
   formOpen = signal(false);
   editingId = signal(null);
-  fName = signal('');
-  fDate = signal('');
-  fPlace = signal('');
-  fMax = signal('');
+  fName = signal("");
+  fDate = signal("");
+  fPlace = signal("");
+  fMax = signal("");
   errors = signal({});
   notice = signal(null);
   confirmDeleteId = signal(null);
   copiedId = signal(null);
   loading = signal(false);
   stale = signal(true);
-  updatedAt = signal('3 minutes ago');
+  updatedAt = signal("3 minutes ago");
   signOutOpen = signal(false);
   sessionLeft = signal(26);
   seq = signal(4500);
 
-  get line() { return 'color-mix(in srgb, ' + this.brand.primaryColor + ' 22%, ' + this.brand.backgroundColor + ')'; }
-  get muted() { return 'color-mix(in srgb, ' + this.brand.primaryColor + ' 72%, ' + this.brand.backgroundColor + ')'; }
-  get surface() { return 'color-mix(in srgb, ' + this.brand.primaryColor + ' 5%, ' + this.brand.backgroundColor + ')'; }
-  get track() { return 'color-mix(in srgb, ' + this.brand.primaryColor + ' 16%, ' + this.brand.backgroundColor + ')'; }
-  get hover() { return 'color-mix(in srgb, ' + this.brand.primaryColor + ' 10%, ' + this.brand.backgroundColor + ')'; }
+  get line() {
+    return (
+      "color-mix(in srgb, " + this.brand.primaryColor + " 22%, " + this.brand.backgroundColor + ")"
+    );
+  }
+  get muted() {
+    return (
+      "color-mix(in srgb, " + this.brand.primaryColor + " 72%, " + this.brand.backgroundColor + ")"
+    );
+  }
+  get surface() {
+    return (
+      "color-mix(in srgb, " + this.brand.primaryColor + " 5%, " + this.brand.backgroundColor + ")"
+    );
+  }
+  get track() {
+    return (
+      "color-mix(in srgb, " + this.brand.primaryColor + " 16%, " + this.brand.backgroundColor + ")"
+    );
+  }
+  get hover() {
+    return (
+      "color-mix(in srgb, " + this.brand.primaryColor + " 10%, " + this.brand.backgroundColor + ")"
+    );
+  }
 
   get rootStyle() {
-    return '--ring:' + this.brand.accentColor + ';--ring-alt:' + this.brand.backgroundColor + ';--hv:' + this.hover +
-      ';background-color:' + this.brand.backgroundColor + ';color:' + this.brand.primaryColor + ';font-family:' + this.brand.fontBody + ';';
+    return (
+      "--ring:" +
+      this.brand.accentColor +
+      ";--ring-alt:" +
+      this.brand.backgroundColor +
+      ";--hv:" +
+      this.hover +
+      ";background-color:" +
+      this.brand.backgroundColor +
+      ";color:" +
+      this.brand.primaryColor +
+      ";font-family:" +
+      this.brand.fontBody +
+      ";"
+    );
   }
-  get heroStyle() { return 'background-color:' + this.brand.primaryColor + ';color:' + this.brand.backgroundColor + ';'; }
-  get ctaStyle() { return 'background-color:' + this.brand.accentColor + ';color:' + this.brand.backgroundColor + ';border-color:' + this.brand.accentColor + ';'; }
-  get onDarkStyle() { return 'border-color:color-mix(in srgb, ' + this.brand.backgroundColor + ' 45%, transparent);color:' + this.brand.backgroundColor + ';background-color:transparent;'; }
-  get statStyle() { return 'border-color:color-mix(in srgb, ' + this.brand.backgroundColor + ' 30%, transparent);'; }
-  get panelStyle() { return 'background-color:' + this.surface + ';border-color:' + this.line + ';color:' + this.brand.primaryColor + ';'; }
-  get cardStyle() { return 'background-color:transparent;border-color:' + this.line + ';'; }
-  get fieldStyle() { return 'background-color:' + this.surface + ';border-color:' + this.line + ';color:' + this.brand.primaryColor + ';'; }
-  get warnStyle() { return 'background-color:color-mix(in srgb, ' + this.brand.accentColor + ' 10%, ' + this.brand.backgroundColor + ');border-color:color-mix(in srgb, ' + this.brand.accentColor + ' 40%, ' + this.brand.backgroundColor + ');color:' + this.brand.primaryColor + ';'; }
+  get heroStyle() {
+    return (
+      "background-color:" + this.brand.primaryColor + ";color:" + this.brand.backgroundColor + ";"
+    );
+  }
+  get ctaStyle() {
+    return (
+      "background-color:" +
+      this.brand.accentColor +
+      ";color:" +
+      this.brand.backgroundColor +
+      ";border-color:" +
+      this.brand.accentColor +
+      ";"
+    );
+  }
+  get onDarkStyle() {
+    return (
+      "border-color:color-mix(in srgb, " +
+      this.brand.backgroundColor +
+      " 45%, transparent);color:" +
+      this.brand.backgroundColor +
+      ";background-color:transparent;"
+    );
+  }
+  get statStyle() {
+    return "border-color:color-mix(in srgb, " + this.brand.backgroundColor + " 30%, transparent);";
+  }
+  get panelStyle() {
+    return (
+      "background-color:" +
+      this.surface +
+      ";border-color:" +
+      this.line +
+      ";color:" +
+      this.brand.primaryColor +
+      ";"
+    );
+  }
+  get cardStyle() {
+    return "background-color:transparent;border-color:" + this.line + ";";
+  }
+  get fieldStyle() {
+    return (
+      "background-color:" +
+      this.surface +
+      ";border-color:" +
+      this.line +
+      ";color:" +
+      this.brand.primaryColor +
+      ";"
+    );
+  }
+  get warnStyle() {
+    return (
+      "background-color:color-mix(in srgb, " +
+      this.brand.accentColor +
+      " 10%, " +
+      this.brand.backgroundColor +
+      ");border-color:color-mix(in srgb, " +
+      this.brand.accentColor +
+      " 40%, " +
+      this.brand.backgroundColor +
+      ");color:" +
+      this.brand.primaryColor +
+      ";"
+    );
+  }
 
   statusKey(e) {
-    if (e.event_date < this.today) return 'past';
-    return e.confirmed >= e.max_guests ? 'full' : 'open';
+    if (e.event_date < this.today) return "past";
+    return e.confirmed >= e.max_guests ? "full" : "open";
   }
   statusLabel(e) {
     const k = this.statusKey(e);
-    return k === 'past' ? 'Past' : k === 'full' ? 'Full' : 'Taking RSVPs';
+    return k === "past" ? "Past" : k === "full" ? "Full" : "Taking RSVPs";
   }
   statusIcon(e) {
     const k = this.statusKey(e);
-    return k === 'past' ? 'Clock' : k === 'full' ? 'Users' : 'Check';
+    return k === "past" ? "Clock" : k === "full" ? "Users" : "Check";
   }
   badgeStyle(e) {
     const k = this.statusKey(e);
-    if (k === 'full') return 'background-color:' + this.brand.accentColor + ';border-color:' + this.brand.accentColor + ';color:' + this.brand.backgroundColor + ';';
-    if (k === 'past') return 'background-color:transparent;border-color:' + this.line + ';color:' + this.muted + ';';
-    return 'background-color:transparent;border-color:' + this.brand.accentColor + ';color:' + this.brand.accentColor + ';';
+    if (k === "full")
+      return (
+        "background-color:" +
+        this.brand.accentColor +
+        ";border-color:" +
+        this.brand.accentColor +
+        ";color:" +
+        this.brand.backgroundColor +
+        ";"
+      );
+    if (k === "past")
+      return (
+        "background-color:transparent;border-color:" + this.line + ";color:" + this.muted + ";"
+      );
+    return (
+      "background-color:transparent;border-color:" +
+      this.brand.accentColor +
+      ";color:" +
+      this.brand.accentColor +
+      ";"
+    );
   }
-  barColor(e) { return this.statusKey(e) === 'past' ? this.muted : this.brand.accentColor; }
-  pct(e) { return e.max_guests ? Math.min(100, Math.round((e.confirmed / e.max_guests) * 100)) : 0; }
+  barColor(e) {
+    return this.statusKey(e) === "past" ? this.muted : this.brand.accentColor;
+  }
+  pct(e) {
+    return e.max_guests ? Math.min(100, Math.round((e.confirmed / e.max_guests) * 100)) : 0;
+  }
   fmt(iso) {
-    const p = iso.split('-');
-    return Number(p[2]) + ' ' + this.months[Number(p[1]) - 1] + ' ' + p[0];
+    const p = iso.split("-");
+    return Number(p[2]) + " " + this.months[Number(p[1]) - 1] + " " + p[0];
   }
 
   upcoming = computed(() => this.events().filter((e) => e.event_date >= this.today));
@@ -356,29 +527,33 @@ export default class Screen extends ScreenBase {
     const open = up.reduce((n, e) => n + Math.max(0, e.max_guests - e.confirmed), 0);
     const full = up.filter((e) => e.confirmed >= e.max_guests).length;
     return [
-      { label: 'Events coming up', value: up.length },
-      { label: 'Guests confirmed', value: confirmed },
-      { label: 'Spots still open', value: open },
-      { label: 'Events now full', value: full }
+      { label: "Events coming up", value: up.length },
+      { label: "Guests confirmed", value: confirmed },
+      { label: "Spots still open", value: open },
+      { label: "Events now full", value: full },
     ];
   });
 
   heroLine = computed(() => {
     const n = this.events().length;
-    if (n === 0) return 'Nothing on the calendar yet. Create an event and share its link.';
+    if (n === 0) return "Nothing on the calendar yet. Create an event and share its link.";
     const up = this.upcoming().length;
-    return up + (up === 1 ? ' event still to come, ' : ' events still to come, ') +
-      this.upcoming().reduce((s, e) => s + e.confirmed, 0) + ' guests confirmed. Only you can see this list.';
+    return (
+      up +
+      (up === 1 ? " event still to come, " : " events still to come, ") +
+      this.upcoming().reduce((s, e) => s + e.confirmed, 0) +
+      " guests confirmed. Only you can see this list."
+    );
   });
 
   tabs = computed(() => {
     const all = this.events();
     const n = (k) => all.filter((e) => this.statusKey(e) === k).length;
     return [
-      { value: 'all', key: 'all', label: 'All (' + all.length + ')' },
-      { value: 'open', key: 'open', label: 'Taking RSVPs (' + n('open') + ')' },
-      { value: 'full', key: 'full', label: 'Full (' + n('full') + ')' },
-      { value: 'past', key: 'past', label: 'Past (' + n('past') + ')' }
+      { value: "all", key: "all", label: "All (" + all.length + ")" },
+      { value: "open", key: "open", label: "Taking RSVPs (" + n("open") + ")" },
+      { value: "full", key: "full", label: "Full (" + n("full") + ")" },
+      { value: "past", key: "past", label: "Past (" + n("past") + ")" },
     ];
   });
 
@@ -386,14 +561,16 @@ export default class Screen extends ScreenBase {
     const q = this.query().trim().toLowerCase();
     const t = this.tab();
     return this.events()
-      .filter((e) => t === 'all' || this.statusKey(e) === t)
-      .filter((e) => !q || (e.name + ' ' + e.place).toLowerCase().includes(q))
+      .filter((e) => t === "all" || this.statusKey(e) === t)
+      .filter((e) => !q || (e.name + " " + e.place).toLowerCase().includes(q))
       .slice()
       .sort((a, b) => {
-        const pa = this.statusKey(a) === 'past' ? 1 : 0;
-        const pb = this.statusKey(b) === 'past' ? 1 : 0;
+        const pa = this.statusKey(a) === "past" ? 1 : 0;
+        const pb = this.statusKey(b) === "past" ? 1 : 0;
         if (pa !== pb) return pa - pb;
-        return pa ? b.event_date.localeCompare(a.event_date) : a.event_date.localeCompare(b.event_date);
+        return pa
+          ? b.event_date.localeCompare(a.event_date)
+          : a.event_date.localeCompare(b.event_date);
       });
   });
 
@@ -403,20 +580,26 @@ export default class Screen extends ScreenBase {
     const e = this.events().find((x) => x.id === id);
     const max = Number(this.fMax());
     if (!e || !max || max >= e.confirmed) return null;
-    return 'This event already has ' + e.confirmed + ' confirmed guests. Those guests keep their spots, but no further RSVPs are accepted until the count falls below ' + max + '.';
+    return (
+      "This event already has " +
+      e.confirmed +
+      " confirmed guests. Those guests keep their spots, but no further RSVPs are accepted until the count falls below " +
+      max +
+      "."
+    );
   });
 
   clearFilters() {
-    this.query.set('');
-    this.tab.set('all');
+    this.query.set("");
+    this.tab.set("all");
   }
 
   openCreate() {
     this.editingId.set(null);
-    this.fName.set('');
-    this.fDate.set('');
-    this.fPlace.set('');
-    this.fMax.set('');
+    this.fName.set("");
+    this.fDate.set("");
+    this.fPlace.set("");
+    this.fMax.set("");
     this.errors.set({});
     this.formOpen.set(true);
   }
@@ -444,26 +627,46 @@ export default class Screen extends ScreenBase {
     const raw = String(this.fMax()).trim();
     const max = Number(raw);
     const errs = {};
-    if (!name) errs.name = 'Give the event a name your guests will recognise.';
-    if (!date) errs.date = 'Pick the date the event takes place.';
-    if (!place) errs.place = 'Add where guests should turn up.';
-    if (!raw || isNaN(max) || max < 1) errs.max = 'Maximum guests must be a number of 1 or more.';
+    if (!name) errs.name = "Give the event a name your guests will recognise.";
+    if (!date) errs.date = "Pick the date the event takes place.";
+    if (!place) errs.place = "Add where guests should turn up.";
+    if (!raw || isNaN(max) || max < 1) errs.max = "Maximum guests must be a number of 1 or more.";
     this.errors.set(errs);
     if (Object.keys(errs).length) return;
 
     const id = this.editingId();
     if (id) {
-      this.events.update((list) => list.map((e) => (e.id === id ? { ...e, name: name, event_date: date, place: place, max_guests: max } : e)));
-      this.notice.set('Saved changes to ' + name + '. The public link is unchanged.');
+      this.events.update((list) =>
+        list.map((e) =>
+          e.id === id ? { ...e, name: name, event_date: date, place: place, max_guests: max } : e,
+        ),
+      );
+      this.notice.set("Saved changes to " + name + ". The public link is unchanged.");
     } else {
       const n = this.seq() + 1;
       this.seq.set(n);
-      const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 16);
-      const token = slug + '-' + date.slice(8, 10) + this.months[Number(date.slice(5, 7)) - 1].toLowerCase();
-      this.events.update((list) => [{ id: 'ev-' + n, name: name, event_date: date, place: place, max_guests: max, confirmed: 0, public_token: token }, ...list]);
-      this.tab.set('all');
-      this.query.set('');
-      this.notice.set('Created ' + name + '. Share /e/' + token + ' to start collecting RSVPs.');
+      const slug = name
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-|-$/g, "")
+        .slice(0, 16);
+      const token =
+        slug + "-" + date.slice(8, 10) + this.months[Number(date.slice(5, 7)) - 1].toLowerCase();
+      this.events.update((list) => [
+        {
+          id: "ev-" + n,
+          name: name,
+          event_date: date,
+          place: place,
+          max_guests: max,
+          confirmed: 0,
+          public_token: token,
+        },
+        ...list,
+      ]);
+      this.tab.set("all");
+      this.query.set("");
+      this.notice.set("Created " + name + ". Share /e/" + token + " to start collecting RSVPs.");
     }
     this.closeForm();
   }
@@ -471,35 +674,41 @@ export default class Screen extends ScreenBase {
   remove(e) {
     this.events.update((list) => list.filter((x) => x.id !== e.id));
     this.confirmDeleteId.set(null);
-    this.notice.set('Deleted ' + e.name + '. Its guest list and public link are gone from the server.');
+    this.notice.set(
+      "Deleted " + e.name + ". Its guest list and public link are gone from the server.",
+    );
   }
 
   copyLink(e) {
-    const link = 'https://rsvp.example/e/' + e.public_token;
+    const link = "https://rsvp.example/e/" + e.public_token;
     try {
       if (navigator && navigator.clipboard) navigator.clipboard.writeText(link);
     } catch (err) {
       // clipboard refused: the link stays visible on the card so it can be copied by hand
     }
     this.copiedId.set(e.id);
-    this.notice.set('Public link for ' + e.name + ' copied. Paste it into your invite.');
+    this.notice.set("Public link for " + e.name + " copied. Paste it into your invite.");
   }
 
   refresh() {
     if (this.loading()) return;
     this.loading.set(true);
     setTimeout(() => {
-      this.events.update((list) => list.map((e) => (e.id === 'ev-4357' ? { ...e, confirmed: Math.min(e.max_guests, e.confirmed + 2) } : e)));
+      this.events.update((list) =>
+        list.map((e) =>
+          e.id === "ev-4357" ? { ...e, confirmed: Math.min(e.max_guests, e.confirmed + 2) } : e,
+        ),
+      );
       this.loading.set(false);
       this.stale.set(false);
-      this.updatedAt.set('just now');
-      this.notice.set('Counts refreshed. Carols and Mulled Wine picked up 2 RSVPs.');
+      this.updatedAt.set("just now");
+      this.notice.set("Counts refreshed. Carols and Mulled Wine picked up 2 RSVPs.");
     }, 700);
   }
 
   keepSession() {
     this.sessionLeft.set(30);
-    this.notice.set('Session extended. You have 30 minutes before you are signed out.');
+    this.notice.set("Session extended. You have 30 minutes before you are signed out.");
   }
 
   openSignOut() {

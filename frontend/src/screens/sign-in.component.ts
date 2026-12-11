@@ -1,8 +1,9 @@
 // @ts-nocheck -- generated from the approved design under its plain-JavaScript contract; not hand-written TypeScript.
-/* eslint-disable @typescript-eslint/no-unused-vars */
+
 import { Component, signal, effect } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 
+import { api } from "@/api/client";
 import { ScreenBase } from "@/lib/screen-base";
 import { UI_KIT } from "@/lib/ui";
 const template = `
@@ -80,11 +81,12 @@ const template = `
               </h2>
               <p class="mt-[10px] text-[15px] leading-[1.55]" [style.color]="muted()">
                 {{ done() === 'signup' ? 'We set up an account for' : 'Signed in as' }}
-                <span class="font-semibold" [style.color]="brand.primaryColor">{{ accountEmail() }}</span>{{ done() === 'signup' ? ' and signed you in.' : '.' }}
+                <span class="font-semibold" [style.color]="brand.primaryColor">{{ accountEmail() }}</span>{{ done() === 'signup' ? '. You can sign in now.' : '.' }}
               </p>
               <button uiButton type="button" class="tap mt-[20px] h-[44px] w-full rounded-full text-[15px] font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
-                [style.background-color]="brand.accentColor" [style.color]="onAccent()" [style.outline-color]="brand.primaryColor" (click)="navigate('events')">
-                Go to my events
+                [style.background-color]="brand.accentColor" [style.color]="onAccent()" [style.outline-color]="brand.primaryColor"
+                (click)="done() === 'signup' ? switchToSignIn() : navigate('events')">
+                {{ done() === 'signup' ? 'Continue to sign in' : 'Go to my events' }}
               </button>
               <button uiButton variant="ghost" type="button" class="tap mt-[10px] h-[44px] w-full rounded-full text-[14px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
                 [style.color]="brand.primaryColor" [style.outline-color]="brand.accentColor" (click)="useAnother()">
@@ -232,140 +234,204 @@ const template = `
   template,
 })
 export default class Screen extends ScreenBase {
-  mode = signal('signin');
-  email = signal('');
-  password = signal('');
+  mode = signal("signin");
+  email = signal("");
+  password = signal("");
   remember = signal(true);
   reveal = signal(false);
-  emailError = signal('');
-  passwordError = signal('');
-  formError = signal('');
+  emailError = signal("");
+  passwordError = signal("");
+  formError = signal("");
   errorAction = signal(false);
   submitting = signal(false);
-  done = signal('');
-  accountEmail = signal('');
+  done = signal("");
+  accountEmail = signal("");
 
   tabs = [
-    { value: 'signin', label: 'Sign in' },
-    { value: 'signup', label: 'Create account' }
+    { value: "signin", label: "Sign in" },
+    { value: "signup", label: "Create account" },
   ];
 
   registered = [
-    'maya.okonkwo@bloomhall.events',
-    'tomas.lindqvist@norrvind.se',
-    'priya.raman@saffronsupper.co.uk'
+    "maya.okonkwo@bloomhall.events",
+    "tomas.lindqvist@norrvind.se",
+    "priya.raman@saffronsupper.co.uk",
   ];
 
-  seats = [true, true, true, true, true, true, true, true, true, true, true, true,
-           true, true, true, true, true, true, false, false, false, false, false, false];
+  seats = [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+  ];
 
   points = [
-    { icon: 'Users', title: 'Only your events', body: 'The dashboard lists the events you created and no one else’s.' },
-    { icon: 'Check', title: 'One seat per email', body: 'A second reply from the same address for the same event is refused.' },
-    { icon: 'Calendar', title: 'A link per event', body: 'Share it anywhere. Guests reply with a name and an email, no account.' }
+    {
+      icon: "Users",
+      title: "Only your events",
+      body: "The dashboard lists the events you created and no one else’s.",
+    },
+    {
+      icon: "Check",
+      title: "One seat per email",
+      body: "A second reply from the same address for the same event is refused.",
+    },
+    {
+      icon: "Calendar",
+      title: "A link per event",
+      body: "Share it anywhere. Guests reply with a name and an email, no account.",
+    },
   ];
 
   timer = null;
 
   resetOnModeChange = effect(() => {
     this.mode();
-    this.emailError.set('');
-    this.passwordError.set('');
-    this.formError.set('');
+    this.emailError.set("");
+    this.passwordError.set("");
+    this.formError.set("");
     this.errorAction.set(false);
   });
 
   surface() {
-    return 'color-mix(in srgb, white 72%, ' + this.brand.backgroundColor + ')';
+    return "color-mix(in srgb, white 72%, " + this.brand.backgroundColor + ")";
   }
 
   field() {
-    return 'color-mix(in srgb, white 88%, ' + this.brand.backgroundColor + ')';
+    return "color-mix(in srgb, white 88%, " + this.brand.backgroundColor + ")";
   }
 
   line() {
-    return 'color-mix(in srgb, ' + this.brand.primaryColor + ' 18%, transparent)';
+    return "color-mix(in srgb, " + this.brand.primaryColor + " 18%, transparent)";
   }
 
   muted() {
-    return 'color-mix(in srgb, ' + this.brand.primaryColor + ' 74%, ' + this.brand.backgroundColor + ')';
+    return (
+      "color-mix(in srgb, " + this.brand.primaryColor + " 74%, " + this.brand.backgroundColor + ")"
+    );
   }
 
   tint() {
-    return 'color-mix(in srgb, ' + this.brand.accentColor + ' 9%, white)';
+    return "color-mix(in srgb, " + this.brand.accentColor + " 9%, white)";
   }
 
   onAccent() {
-    return 'color-mix(in srgb, white 93%, ' + this.brand.backgroundColor + ')';
+    return "color-mix(in srgb, white 93%, " + this.brand.backgroundColor + ")";
   }
 
   switchToSignIn() {
-    this.mode.set('signin');
-    this.password.set('');
+    this.mode.set("signin");
+    this.password.set("");
+    this.done.set("");
+    this.formError.set("");
+    this.errorAction.set(false);
   }
 
   useAnother() {
-    this.done.set('');
-    this.email.set('');
-    this.password.set('');
+    this.done.set("");
+    this.email.set("");
+    this.password.set("");
     this.reveal.set(false);
   }
 
-  submit() {
+  async submit() {
     if (this.submitting()) return;
     const address = this.email().trim();
     const secret = this.password();
-    const signup = this.mode() === 'signup';
-    this.formError.set('');
+    const signup = this.mode() === "signup";
+    this.formError.set("");
     this.errorAction.set(false);
 
     let ok = true;
     if (!address) {
-      this.emailError.set('Enter the email address you organise with.');
+      this.emailError.set("Enter the email address you organise with.");
       ok = false;
     } else if (!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(address)) {
-      this.emailError.set('That is not a working email. Try name@domain.com');
+      this.emailError.set("That is not a working email. Try name@domain.com");
       ok = false;
     } else {
-      this.emailError.set('');
+      this.emailError.set("");
     }
 
     if (signup) {
       if (secret.length < 10 || !/[0-9]/.test(secret)) {
-        this.passwordError.set('Use at least 10 characters including one number.');
+        this.passwordError.set("Use at least 10 characters including one number.");
         ok = false;
       } else {
-        this.passwordError.set('');
+        this.passwordError.set("");
       }
     } else if (!secret) {
-      this.passwordError.set('Enter your password.');
+      this.passwordError.set("Enter your password.");
       ok = false;
     } else {
-      this.passwordError.set('');
+      this.passwordError.set("");
     }
 
     if (!ok) return;
+
+    if (signup) {
+      this.submitting.set(true);
+      const { data, error } = await api.POST("/auth/signup", {
+        body: { email: address, password: secret },
+      });
+      this.submitting.set(false);
+      if (error) {
+        const fieldErrors = error.fieldErrors || {};
+        let handled = false;
+        if (fieldErrors.email) {
+          this.emailError.set(fieldErrors.email);
+          handled = true;
+        }
+        if (fieldErrors.password) {
+          this.passwordError.set(fieldErrors.password);
+          handled = true;
+        }
+        if (error.code === "EMAIL_ALREADY_REGISTERED") {
+          this.formError.set(error.message || "This email is already registered.");
+          this.errorAction.set(true);
+          handled = true;
+        } else if (!handled) {
+          this.formError.set(error.message || "One or more fields need correcting.");
+        }
+        return;
+      }
+      void data;
+      this.accountEmail.set(address);
+      this.done.set("signup");
+      return;
+    }
 
     this.submitting.set(true);
     this.timer = setTimeout(() => {
       this.submitting.set(false);
       const known = this.registered.indexOf(address.toLowerCase()) > -1;
-      if (signup) {
-        if (known) {
-          this.formError.set('That email is already registered.');
-          this.errorAction.set(true);
-          return;
-        }
-        this.registered.push(address.toLowerCase());
-        this.accountEmail.set(address);
-        this.done.set('signup');
-        return;
-      }
       if (known && secret.length >= 10) {
         this.accountEmail.set(address);
-        this.done.set('signin');
+        this.done.set("signin");
       } else {
-        this.formError.set('That email and password do not match an account. Check both and try again.');
+        this.formError.set(
+          "That email and password do not match an account. Check both and try again.",
+        );
       }
     }, 700);
   }

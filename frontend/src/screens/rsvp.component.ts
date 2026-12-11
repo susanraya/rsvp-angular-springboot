@@ -1,5 +1,5 @@
 // @ts-nocheck -- generated from the approved design under its plain-JavaScript contract; not hand-written TypeScript.
-/* eslint-disable @typescript-eslint/no-unused-vars */
+
 import { Component, signal, computed } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 
@@ -244,57 +244,63 @@ const template = `
 })
 export default class Screen extends ScreenBase {
   ev = {
-    name: 'Winter Wreath Workshop',
-    date: 'Saturday 19 December 2026',
-    time: '6:30 pm to 9:00 pm',
-    place: 'Estufa Fria Glasshouse, Rua das Flores 14, Porto',
-    host: 'Marta Quintela',
-    maxGuests: 24
+    name: "Winter Wreath Workshop",
+    date: "Saturday 19 December 2026",
+    time: "6:30 pm to 9:00 pm",
+    place: "Estufa Fria Glasshouse, Rua das Flores 14, Porto",
+    host: "Marta Quintela",
+    maxGuests: 24,
   };
 
-  going = [{ n: 'Mariana A.' }, { n: 'Tomás F.' }, { n: 'Inês C.' }, { n: 'Rui P.' }, { n: 'Sofia M.' }];
+  going = [
+    { n: "Mariana A." },
+    { n: "Tomás F." },
+    { n: "Inês C." },
+    { n: "Rui P." },
+    { n: "Sofia M." },
+  ];
 
   taken = [
-    'mariana.alves@correio.pt',
-    'tomas.ferreira@sapo.pt',
-    'ines.carvalho@gmail.com',
-    'rui.pinheiro@outlook.pt',
-    'sofia.matos@correio.pt'
+    "mariana.alves@correio.pt",
+    "tomas.ferreira@sapo.pt",
+    "ines.carvalho@gmail.com",
+    "rui.pinheiro@outlook.pt",
+    "sofia.matos@correio.pt",
   ];
 
   scenarios = [
-    { v: 'open', l: 'Open, 3 spots left' },
-    { v: 'last', l: 'One spot left' },
-    { v: 'full', l: 'Event is full' },
-    { v: 'duplicate', l: 'Email already RSVP’d' },
-    { v: 'emailDown', l: 'Confirmation email delayed' },
-    { v: 'unavailable', l: 'Event was deleted' },
-    { v: 'loadError', l: 'Details failed to load' },
-    { v: 'loading', l: 'Loading the details' }
+    { v: "open", l: "Open, 3 spots left" },
+    { v: "last", l: "One spot left" },
+    { v: "full", l: "Event is full" },
+    { v: "duplicate", l: "Email already RSVP’d" },
+    { v: "emailDown", l: "Confirmation email delayed" },
+    { v: "unavailable", l: "Event was deleted" },
+    { v: "loadError", l: "Details failed to load" },
+    { v: "loading", l: "Loading the details" },
   ];
 
-  scenario = signal('open');
+  scenario = signal("open");
   reloading = signal(false);
-  guestName = signal('');
-  guestEmail = signal('');
-  nameError = signal('');
-  emailError = signal('');
-  result = signal('idle');
+  guestName = signal("");
+  guestEmail = signal("");
+  nameError = signal("");
+  emailError = signal("");
+  result = signal("idle");
   added = signal(0);
   entered = signal(false);
-  savedName = signal('');
-  savedEmail = signal('');
+  savedName = signal("");
+  savedEmail = signal("");
 
   page = computed(() => {
-    if (this.reloading() || this.scenario() === 'loading') return 'loading';
-    if (this.scenario() === 'unavailable') return 'unavailable';
-    if (this.scenario() === 'loadError') return 'error';
-    return 'ready';
+    if (this.reloading() || this.scenario() === "loading") return "loading";
+    if (this.scenario() === "unavailable") return "unavailable";
+    if (this.scenario() === "loadError") return "error";
+    return "ready";
   });
 
   confirmed = computed(() => {
     const s = this.scenario();
-    const base = s === 'full' ? 24 : s === 'last' ? 23 : 21;
+    const base = s === "full" ? 24 : s === "last" ? 23 : 21;
     return base + this.added();
   });
 
@@ -308,79 +314,103 @@ export default class Screen extends ScreenBase {
     return out;
   });
 
-  get muted() { return 'color-mix(in srgb, ' + this.brand.primaryColor + ' 74%, ' + this.brand.backgroundColor + ')'; }
-  get line() { return 'color-mix(in srgb, ' + this.brand.primaryColor + ' 16%, transparent)'; }
-  get lineStrong() { return 'color-mix(in srgb, ' + this.brand.primaryColor + ' 32%, transparent)'; }
-  get surface() { return 'color-mix(in srgb, white 58%, ' + this.brand.backgroundColor + ')'; }
-  get tickEmpty() { return 'color-mix(in srgb, ' + this.brand.primaryColor + ' 20%, transparent)'; }
-  get accentSoft() { return 'color-mix(in srgb, ' + this.brand.accentColor + ' 10%, transparent)'; }
+  get muted() {
+    return (
+      "color-mix(in srgb, " + this.brand.primaryColor + " 74%, " + this.brand.backgroundColor + ")"
+    );
+  }
+  get line() {
+    return "color-mix(in srgb, " + this.brand.primaryColor + " 16%, transparent)";
+  }
+  get lineStrong() {
+    return "color-mix(in srgb, " + this.brand.primaryColor + " 32%, transparent)";
+  }
+  get surface() {
+    return "color-mix(in srgb, white 58%, " + this.brand.backgroundColor + ")";
+  }
+  get tickEmpty() {
+    return "color-mix(in srgb, " + this.brand.primaryColor + " 20%, transparent)";
+  }
+  get accentSoft() {
+    return "color-mix(in srgb, " + this.brand.accentColor + " 10%, transparent)";
+  }
 
   get motionMs() {
-    const m = typeof window !== 'undefined' && window.matchMedia
-      ? window.matchMedia('(prefers-reduced-motion: reduce)').matches
-      : false;
+    const m =
+      typeof window !== "undefined" && window.matchMedia
+        ? window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        : false;
     return m ? 0 : 350;
   }
 
   setName(v) {
     this.guestName.set(v);
-    if (this.nameError()) this.nameError.set('');
+    if (this.nameError()) this.nameError.set("");
   }
 
   setEmail(v) {
     this.guestEmail.set(v);
-    if (this.emailError()) this.emailError.set('');
+    if (this.emailError()) this.emailError.set("");
   }
 
   setScenario(v) {
     this.scenario.set(v);
     this.added.set(0);
-    this.result.set('idle');
+    this.result.set("idle");
     this.entered.set(false);
-    this.nameError.set('');
-    this.emailError.set('');
-    if (v === 'duplicate') {
-      this.guestName.set('Mariana Alves');
-      this.guestEmail.set('mariana.alves@correio.pt');
-      this.emailError.set('This email already has an RSVP for ' + this.ev.name + '. Check your inbox for the confirmation.');
+    this.nameError.set("");
+    this.emailError.set("");
+    if (v === "duplicate") {
+      this.guestName.set("Mariana Alves");
+      this.guestEmail.set("mariana.alves@correio.pt");
+      this.emailError.set(
+        "This email already has an RSVP for " +
+          this.ev.name +
+          ". Check your inbox for the confirmation.",
+      );
     }
   }
 
   retry() {
     this.reloading.set(true);
     setTimeout(() => {
-      this.scenario.set('open');
+      this.scenario.set("open");
       this.reloading.set(false);
     }, 900);
   }
 
   submit() {
-    if (this.result() === 'submitting' || this.isFull()) return;
+    if (this.result() === "submitting" || this.isFull()) return;
     const name = this.guestName().trim();
     const email = this.guestEmail().trim();
-    let ne = '';
-    let ee = '';
+    let ne = "";
+    let ee = "";
 
-    if (!name) ne = 'Enter the name you want on the guest list.';
-    if (!email) ee = 'Enter an email so we can send your confirmation.';
-    else if (!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(email)) ee = 'That address is missing an @ or a domain. Try mariana@exemplo.pt.';
-    else if (this.taken.indexOf(email.toLowerCase()) !== -1) ee = 'This email already has an RSVP for ' + this.ev.name + '. Check your inbox for the confirmation.';
+    if (!name) ne = "Enter the name you want on the guest list.";
+    if (!email) ee = "Enter an email so we can send your confirmation.";
+    else if (!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(email))
+      ee = "That address is missing an @ or a domain. Try mariana@exemplo.pt.";
+    else if (this.taken.indexOf(email.toLowerCase()) !== -1)
+      ee =
+        "This email already has an RSVP for " +
+        this.ev.name +
+        ". Check your inbox for the confirmation.";
 
     this.nameError.set(ne);
     this.emailError.set(ee);
     if (ne || ee) return;
 
-    this.result.set('submitting');
+    this.result.set("submitting");
     setTimeout(() => {
       if (this.remaining() === 0) {
-        this.result.set('idle');
+        this.result.set("idle");
         return;
       }
-      this.savedName.set(name.split(' ')[0]);
+      this.savedName.set(name.split(" ")[0]);
       this.savedEmail.set(email);
       this.taken.push(email.toLowerCase());
       this.added.set(1);
-      this.result.set(this.scenario() === 'emailDown' ? 'queued' : 'confirmed');
+      this.result.set(this.scenario() === "emailDown" ? "queued" : "confirmed");
       setTimeout(() => this.entered.set(true), 30);
     }, 800);
   }
