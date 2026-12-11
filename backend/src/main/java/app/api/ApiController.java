@@ -21,16 +21,6 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 public class ApiController {
 
-  /** Sign in; returns opaque session token in body on success, generic failure otherwise. */
-  @Operation(
-      operationId = "post_auth_login",
-      summary =
-          "Sign in; returns opaque session token in body on success, generic failure otherwise.")
-  @PostMapping("/auth/login")
-  public Map<String, String> postAuthLogin() {
-    return Stubs.notImplemented("POST /auth/login");
-  }
-
   /** Revoke the current session token so organiser pages require sign-in again. */
   @Operation(
       operationId = "post_auth_logout",

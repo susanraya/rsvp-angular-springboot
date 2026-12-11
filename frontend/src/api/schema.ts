@@ -259,6 +259,10 @@ export interface components {
                 [key: string]: string;
             };
         };
+        LoginRequest: {
+            email: string;
+            password: string;
+        };
     };
     responses: never;
     parameters: never;
@@ -514,17 +518,28 @@ export interface operations {
             path?: never;
             cookie?: never;
         };
-        requestBody?: never;
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LoginRequest"];
+            };
+        };
         responses: {
-            /** @description OK */
-            200: {
+            /** @description The email or password field is missing */
+            400: {
                 headers: {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": {
-                        [key: string]: string;
-                    };
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description The email and password do not match an account */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
                 };
             };
         };

@@ -11,7 +11,13 @@ public enum ErrorCode {
   EMAIL_ALREADY_REGISTERED(HttpStatus.CONFLICT, "This email is already registered"),
 
   /** POST /auth/signup: the submitted email or password fails the stated requirements. */
-  VALIDATION_FAILED(HttpStatus.BAD_REQUEST, "One or more fields need correcting");
+  VALIDATION_FAILED(HttpStatus.BAD_REQUEST, "One or more fields need correcting"),
+
+  /**
+   * POST /auth/login: the submitted email and password do not match an account; deliberately does
+   * not reveal whether the email is registered.
+   */
+  INVALID_CREDENTIALS(HttpStatus.UNAUTHORIZED, "Incorrect email or password");
 
   private final HttpStatus status;
   private final String message;

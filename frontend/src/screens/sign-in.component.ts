@@ -4,6 +4,7 @@ import { Component, signal, effect } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 
 import { api } from "@/api/client";
+import { setSessionToken } from "@/lib/api";
 import { ScreenBase } from "@/lib/screen-base";
 import { UI_KIT } from "@/lib/ui";
 const template = `
@@ -252,12 +253,6 @@ export default class Screen extends ScreenBase {
     { value: "signup", label: "Create account" },
   ];
 
-  registered = [
-    "maya.okonkwo@bloomhall.events",
-    "tomas.lindqvist@norrvind.se",
-    "priya.raman@saffronsupper.co.uk",
-  ];
-
   seats = [
     true,
     true,
@@ -302,8 +297,6 @@ export default class Screen extends ScreenBase {
       body: "Share it anywhere. Guests reply with a name and an email, no account.",
     },
   ];
-
-  timer = null;
 
   resetOnModeChange = effect(() => {
     this.mode();
@@ -422,21 +415,18 @@ export default class Screen extends ScreenBase {
     }
 
     this.submitting.set(true);
-    this.timer = setTimeout(() => {
-      this.submitting.set(false);
-      const known = this.registered.indexOf(address.toLowerCase()) > -1;
-      if (known && secret.length >= 10) {
-        this.accountEmail.set(address);
-        this.done.set("signin");
-      } else {
-        this.formError.set(
-          "That email and password do not match an account. Check both and try again.",
-        );
-      }
-    }, 700);
-  }
-
-  ngOnDestroy() {
-    if (this.timer) clearTimeout(this.timer);
+    const { data, error } = await api.POST("/auth/login", {
+      body: { email: address, password: secret },
+    });
+    this.submitting.set(false);
+    if (error || !data || !data.token) {
+      this.formError.set(
+        "That email and password do not match an account. Check both and try again.",
+      );
+      return;
+    }
+    setSessionToken(data.token);
+    this.accountEmail.set(address);
+    this.done.set("signin");
   }
 }

@@ -17,14 +17,16 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
-/** Handlers for organiser sign-up. */
+/** Handlers for organiser sign-up and sign-in. */
 @RestController
 public class AuthController {
 
   private final SignupService signupService;
+  private final AuthService authService;
 
-  public AuthController(SignupService signupService) {
+  public AuthController(SignupService signupService, AuthService authService) {
     this.signupService = signupService;
+    this.authService = authService;
   }
 
   /**
@@ -49,10 +51,37 @@ public class AuthController {
     return signupService.signUp(body);
   }
 
+  /**
+   * Sign in; returns an opaque session token in the body on success, a generic failure otherwise so
+   * a failed attempt cannot reveal whether the email is registered.
+   */
+  @Operation(
+      operationId = "post_auth_login",
+      summary =
+          "Sign in; returns opaque session token in body on success, generic failure otherwise.")
+  @ApiResponse(
+      responseCode = "400",
+      description = "The email or password field is missing",
+      content = @Content(schema = @Schema(implementation = ApiError.class)))
+  @ApiResponse(
+      responseCode = "401",
+      description = "The email and password do not match an account",
+      content = @Content(schema = @Schema(implementation = ApiError.class)))
+  @PostMapping("/auth/login")
+  public LoginResponse postAuthLogin(@Valid @RequestBody LoginRequest body) {
+    return authService.login(body);
+  }
+
   @ExceptionHandler(EmailAlreadyRegisteredException.class)
   public ResponseEntity<ApiError> handleEmailAlreadyRegistered() {
     return ResponseEntity.status(ErrorCode.EMAIL_ALREADY_REGISTERED.getStatus())
         .body(new ApiError(ErrorCode.EMAIL_ALREADY_REGISTERED));
+  }
+
+  @ExceptionHandler(InvalidCredentialsException.class)
+  public ResponseEntity<ApiError> handleInvalidCredentials() {
+    return ResponseEntity.status(ErrorCode.INVALID_CREDENTIALS.getStatus())
+        .body(new ApiError(ErrorCode.INVALID_CREDENTIALS));
   }
 
   @ExceptionHandler(MethodArgumentNotValidException.class)

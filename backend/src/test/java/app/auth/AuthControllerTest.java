@@ -17,6 +17,7 @@ import org.mockito.junit.jupiter.MockitoExtension;
 class AuthControllerTest {
 
   @Mock private SignupService signupService;
+  @Mock private AuthService authService;
 
   private final Validator validator = Validation.buildDefaultValidatorFactory().getValidator();
 
@@ -26,7 +27,7 @@ class AuthControllerTest {
     when(signupService.signUp(any(SignupRequest.class)))
         .thenReturn(new SignupResponse("organiser-id-1", "alice.organiser@example.com"));
 
-    AuthController controller = new AuthController(signupService);
+    AuthController controller = new AuthController(signupService, authService);
     SignupResponse response = controller.postAuthSignup(request);
 
     assertThat(response.email()).isEqualTo("alice.organiser@example.com");
@@ -39,10 +40,52 @@ class AuthControllerTest {
     when(signupService.signUp(any(SignupRequest.class)))
         .thenThrow(new EmailAlreadyRegisteredException("carol.organiser@example.com"));
 
-    AuthController controller = new AuthController(signupService);
+    AuthController controller = new AuthController(signupService, authService);
 
     org.junit.jupiter.api.Assertions.assertThrows(
         EmailAlreadyRegisteredException.class, () -> controller.postAuthSignup(request));
+  }
+
+  @Test
+  void testAc004ReturnsSessionTokenOnSuccessfulLogin() {
+    LoginRequest request = new LoginRequest("alice.organiser@example.com", "StrongPass!23");
+    when(authService.login(any(LoginRequest.class))).thenReturn(new LoginResponse("tok-123"));
+
+    AuthController controller = new AuthController(signupService, authService);
+    LoginResponse response = controller.postAuthLogin(request);
+
+    assertThat(response.sessionToken()).isEqualTo("tok-123");
+  }
+
+  @Test
+  void testAc005PropagatesInvalidCredentialsException() {
+    LoginRequest request = new LoginRequest("carol.organiser@example.com", "WrongPass!99");
+    when(authService.login(any(LoginRequest.class))).thenThrow(new InvalidCredentialsException());
+
+    AuthController controller = new AuthController(signupService, authService);
+
+    org.junit.jupiter.api.Assertions.assertThrows(
+        InvalidCredentialsException.class, () -> controller.postAuthLogin(request));
+  }
+
+  @Test
+  void testAc005RejectsLoginWithMissingPassword() {
+    LoginRequest request = new LoginRequest("grace.organiser@example.com", "");
+
+    Set<ConstraintViolation<LoginRequest>> violations = validator.validate(request);
+
+    assertThat(violations)
+        .anyMatch(violation -> violation.getPropertyPath().toString().equals("password"));
+  }
+
+  @Test
+  void testAc005RejectsLoginWithMissingEmail() {
+    LoginRequest request = new LoginRequest("", "HenryPass!34");
+
+    Set<ConstraintViolation<LoginRequest>> violations = validator.validate(request);
+
+    assertThat(violations)
+        .anyMatch(violation -> violation.getPropertyPath().toString().equals("email"));
   }
 
   @Test
